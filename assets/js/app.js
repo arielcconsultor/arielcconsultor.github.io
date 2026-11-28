@@ -100,12 +100,20 @@
     } else {
       loadModelViewer();
       box.innerHTML = MODELS.map(m => `<article class="model reveal">
-        <model-viewer src="assets/models/${esc(m.file)}" ${m.poster ? `poster="assets/models/${esc(m.poster)}"` : ""} alt="${esc(pick(m.title))}" camera-controls auto-rotate auto-rotate-delay="2500" rotation-per-second="10deg" camera-orbit="35deg 50deg 45%" min-camera-orbit="auto auto 1m" shadow-intensity="0.6" exposure="0.95" tone-mapping="neutral" loading="lazy" touch-action="pan-y"></model-viewer>
-        <div class="model-body"><div><h3>${esc(pick(m.title))}</h3><p>${esc(pick(m.desc) || tr("models.hint"))}</p></div>
+        <model-viewer src="assets/models/${esc(m.file)}" ${m.poster ? `poster="assets/models/${esc(m.poster)}"` : ""} alt="${esc(pick(m.title))}" camera-controls auto-rotate auto-rotate-delay="2500" rotation-per-second="10deg" camera-orbit="${esc(m.orbit || "35deg 55deg 100%")}" min-camera-orbit="auto auto 1m" shadow-intensity="0.6" exposure="0.95" tone-mapping="neutral" loading="lazy" touch-action="pan-y"></model-viewer>
+        <div class="model-body"><div><h3>${esc(pick(m.title))}</h3><p>${esc(pick(m.desc) || tr("models.hint"))}</p>${legend(m.legend)}</div>
         <a class="btn btn-small" href="assets/models/${esc(m.file)}" download>${tr("models.download")}</a></div></article>`).join("");
     }
     observe($$("#models .reveal"));
   }
+  // Mismos colores que fixglb.py (conversión IFC → GLB).
+  const LEGEND = {
+    sanitario: ["#b35c29", "Sanitario", "Sanitary"], ventilacion: ["#339e5c", "Ventilación", "Venting"], pluvial: ["#38b3c7", "Pluvial", "Storm"],
+    agua_fria: ["#2e78d9", "Agua fría", "Cold water"], agua_caliente: ["#d94d40", "Agua caliente", "Hot water"], incendio: ["#d91f1f", "Contra incendios", "Fire protection"],
+    columna: ["#c7a880", "Columnas", "Columns"], viga: ["#9eb8c7", "Vigas", "Beams"], losa: ["#dbdbd4", "Losas", "Slabs"],
+    muro: ["#bdc7c2", "Muros", "Walls"], escalera: ["#e0c9a1", "Escaleras", "Stairs"]
+  };
+  const legend = keys => (keys && keys.length ? `<div class="legend">${keys.filter(k => LEGEND[k]).map(k => `<span><i style="background:${LEGEND[k][0]}"></i>${LEGEND[k][1 + L()]}</span>`).join("")}</div>` : "");
   let mvLoaded = false;
   function loadModelViewer() {
     if (mvLoaded) return; mvLoaded = true;
