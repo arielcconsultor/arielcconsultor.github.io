@@ -263,7 +263,7 @@
     if (current) openProject(current, null, false);
   }
   function renderAll() {
-    renderStatic(); renderProjects(); renderModels(); renderAutomation(); renderExperience();
+    renderStatic(); renderProjects(); renderModels(); renderAutomation();
     $$(".reveal").forEach(el => { if (seen.has(el.dataset.key)) el.classList.add("in"); });
   }
 
