@@ -64,8 +64,6 @@
     $$(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
     $$(".cv-link").forEach(a => { a.href = `assets/cv/Ariel_Choque_CV_${lang.toUpperCase()}.pdf`; });
     $("#specialties").innerHTML = SPECIALTIES.map(s => `<span class="chip">${esc(pick(s))}</span>`).join("");
-    $("#skills").innerHTML = `<h3>${tr("skills.title")}</h3>` + SKILLS.map((g, i) =>
-      `<div class="skill-row lvl-${i}"><span>${esc(pick(g.level))}</span><div>${g.items.map(x => `<span class="tag">${esc(x.split("|")[L()] || x.split("|")[0])}</span>`).join("")}</div></div>`).join("");
   }
 
   let filter = "todos";

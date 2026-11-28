@@ -38,6 +38,7 @@ button { font: inherit; cursor: pointer; }
 .dark .eyebrow, .hero .eyebrow { color: var(--bright); }
 .sub { color: var(--muted); max-width: 640px; margin: -.4rem 0 2.5rem; }
 .dark .sub { color: #a9c2bc; }
+.narrow > div { max-width: 820px; }
 .two-col { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 80px); }
 
 /* Botones */
