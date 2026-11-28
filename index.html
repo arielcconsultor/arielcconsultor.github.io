@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ariel Choque · Especialista BIM</title>
+  <meta name="description" content="Portafolio BIM de Ariel Alberto Choque Alba: coordinación multidisciplinaria, modelado y automatización para hospitales, plantas de tratamiento e infraestructura en Bolivia, Perú, Italia y Aruba.">
+  <meta property="og:title" content="Ariel Choque · Especialista BIM">
+  <meta property="og:description" content="Portafolio BIM: hospitales, plantas de tratamiento e infraestructura en Bolivia, Perú, Italia y Aruba.">
+  <meta property="og:image" content="assets/img/p02-1.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="Inicio"><span class="mark">AC</span><span class="brand-name">Ariel Choque</span></a>
+    <nav class="links" id="links">
+      <a href="#perfil" data-i18n="nav.profile">Perfil</a>
+      <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+      <a href="#modelos" data-i18n="nav.models">Modelos 3D</a>
+      <a href="#automatizacion" data-i18n="nav.automation">Automatización</a>
+      <a href="#experiencia" data-i18n="nav.experience">Experiencia</a>
+      <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button>
+      </div>
+      <a class="btn btn-small cv-link" href="assets/cv/Ariel_Choque_CV_ES.pdf" download data-i18n="cta.cvShort">CV</a>
+      <button class="menu" id="menuBtn" aria-label="Menú" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <canvas id="wire" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow reveal" data-i18n="hero.eyebrow">Portafolio BIM</p>
+          <h1 class="reveal">Ariel Alberto<br>Choque Alba</h1>
+          <p class="role reveal" data-i18n="hero.role">Ingeniero Civil · Especialista BIM</p>
+          <p class="lead reveal" data-i18n="hero.lead">Coordino, modelo y automatizo proyectos hospitalarios, plantas de tratamiento e infraestructura en Bolivia, Perú, Italia y Aruba.</p>
+          <div class="hero-cta reveal">
+            <a class="btn" href="#proyectos" data-i18n="cta.projects">Ver proyectos</a>
+            <a class="btn btn-ghost cv-link" href="assets/cv/Ariel_Choque_CV_ES.pdf" download data-i18n="cta.cv">Descargar CV</a>
+          </div>
+        </div>
+        <figure class="hero-photo reveal"><img src="assets/img/perfil.jpg" alt="Ariel Choque" width="500" height="500"></figure>
+      </div>
+    </section>
+
+    <section id="perfil" class="section">
+      <div class="wrap two-col">
+        <div>
+          <p class="eyebrow reveal" data-i18n="profile.eyebrow">Perfil profesional</p>
+          <h2 class="reveal" data-i18n="profile.title">Coordinación, modelado y gestión BIM</h2>
+          <p class="reveal" data-i18n="profile.text">Ingeniero Civil y Especialista BIM con experiencia en coordinación, modelado y gestión de información en proyectos hospitalarios, industriales, educativos y de tratamiento de aguas residuales. Coordino equipos de Arquitectura, Estructura, Hidrosanitarias, HVAC, Eléctrica, Señales Débiles y Equipamiento Médico, y gestiono la detección y resolución de interferencias con Revit y Navisworks. Implemento entornos colaborativos como Dalux y Autodesk Forma, y desarrollo automatizaciones con Dynamo y plugins de Revit creados con IA.</p>
+          <div class="chips reveal" id="specialties"></div>
+        </div>
+        <div class="skills reveal" id="skills"></div>
+      </div>
+    </section>
+
+    <section id="proyectos" class="section alt">
+      <div class="wrap">
+        <p class="eyebrow reveal" data-i18n="projects.eyebrow">Experiencia seleccionada</p>
+        <h2 class="reveal" data-i18n="projects.title">Proyectos</h2>
+        <div class="filters reveal" id="filters" role="tablist"></div>
+        <div class="cards" id="cards"></div>
+      </div>
+    </section>
+
+    <section id="modelos" class="section">
+      <div class="wrap">
+        <p class="eyebrow reveal" data-i18n="models.eyebrow">Interactivo</p>
+        <h2 class="reveal" data-i18n="models.title">Modelos 3D</h2>
+        <div class="models" id="models"></div>
+      </div>
+    </section>
+
+    <section id="automatizacion" class="section dark">
+      <div class="wrap">
+        <p class="eyebrow reveal" data-i18n="auto.eyebrow">Dynamo · Revit API · IA</p>
+        <h2 class="reveal" data-i18n="auto.title">Automatización</h2>
+        <p class="sub reveal" data-i18n="auto.text">Scripts y herramientas propias para quitar el trabajo repetitivo del modelado y la documentación.</p>
+        <div class="scripts" id="scripts"></div>
+        <div class="tools" id="tools"></div>
+      </div>
+    </section>
+
+    <section id="experiencia" class="section">
+      <div class="wrap two-col">
+        <div>
+          <p class="eyebrow reveal" data-i18n="exp.eyebrow">Trayectoria</p>
+          <h2 class="reveal" data-i18n="exp.title">Experiencia</h2>
+          <ol class="timeline" id="timeline"></ol>
+        </div>
+        <div>
+          <p class="eyebrow reveal" data-i18n="edu.eyebrow">Formación</p>
+          <h2 class="reveal" data-i18n="edu.title">Formación y certificaciones</h2>
+          <ul class="edu reveal">
+            <li><b data-i18n="edu.master">Maestría en BIM Management</b><span data-i18n="edu.masterAt">Universidad Mayor, Real y Pontificia de San Francisco Xavier de Chuquisaca – Miller&amp;Co · En curso</span></li>
+            <li><b data-i18n="edu.civil">Ingeniería Civil</b><span>Universidad Mayor de San Andrés</span></li>
+            <li><b data-i18n="edu.english">Diploma de Suficiencia en Inglés</b><span data-i18n="edu.englishAt">Centro Boliviano Americano · oct. 2022</span></li>
+          </ul>
+          <ul class="certs reveal">
+            <li><span>ISO 19650</span><b data-i18n="cert.iso">BIM Modeler ISO 19650 Compliance · Niveles 1, 2 y 3</b><small>Autodesk ATC Miller&amp;Co · 2025</small></li>
+            <li><span>BIM</span><b data-i18n="cert.modeler">Modelador BIM</b><small>Autodesk ATC Escuela de Construcción Digital · 2019</small></li>
+          </ul>
+          <p class="langs reveal" data-i18n="edu.langs">Español nativo · Inglés B2</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section contact">
+      <div class="wrap">
+        <p class="eyebrow reveal" data-i18n="contact.eyebrow">Contacto</p>
+        <div class="contact-grid reveal">
+          <a class="contact-item" href="mailto:ariel.c.consultor@gmail.com"><small data-i18n="contact.email">Correo</small>ariel.c.consultor@gmail.com</a>
+          <a class="contact-item" href="https://wa.me/59177546520" target="_blank" rel="noopener"><small>WhatsApp</small>+591 775 46520</a>
+          <a class="contact-item" href="https://www.linkedin.com/in/arielchoquealba" target="_blank" rel="noopener"><small>LinkedIn</small>in/arielchoquealba</a>
+        </div>
+        <div class="cv-box reveal">
+          <div><b data-i18n="contact.cvTitle">Currículum</b></div>
+          <a class="btn" href="assets/cv/Ariel_Choque_CV_ES.pdf" download>CV · Español</a>
+          <a class="btn btn-ghost" href="assets/cv/Ariel_Choque_CV_EN.pdf" download>CV · English</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><span>© 2026 Ariel Alberto Choque Alba</span><span data-i18n="footer.place">La Paz, Bolivia</span></footer>
+
+  <!-- Detalle de proyecto -->
+  <div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="pTitle" hidden>
+    <div class="panel-bar">
+      <button class="back" id="panelClose" data-i18n="panel.back">← Volver</button>
+      <div class="panel-nav"><button id="prevProject" aria-label="Anterior">‹</button><button id="nextProject" aria-label="Siguiente">›</button></div>
+    </div>
+    <div class="panel-body" id="panelBody"></div>
+  </div>
+
+  <!-- Visor de imágenes -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" hidden>
+    <button class="lb-close" id="lbClose" aria-label="Cerrar">×</button>
+    <button class="lb-arrow lb-prev" id="lbPrev" aria-label="Anterior">‹</button>
+    <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+    <button class="lb-arrow lb-next" id="lbNext" aria-label="Siguiente">›</button>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/gallery.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
