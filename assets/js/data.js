@@ -221,11 +221,11 @@ window.TOOLS = [
 // Modelos 3D. Para añadir uno: copia el .glb a assets/models/ y agrega una línea así:
 // { file: "planta.glb", title: ["Planta de tratamiento", "Treatment plant"], desc: ["Texto corto", "Short text"] },
 window.MODELS = [
-  { file: "modelo-sanitario-monteagudo.glb", orbit: "35deg 50deg 45%", title: ["Modelo sanitario · Hospital de Monteagudo", "Sanitary model · Monteagudo Hospital"], desc: ["Drenaje sanitario, ventilación y aparatos sanitarios.", "Sanitary drainage, venting and plumbing fixtures."], legend: ["sanitario", "ventilacion"] },
-  { file: "estructura-hospital-camiri.glb", orbit: "35deg 55deg 75%", title: ["Modelo estructural · Hospital de Camiri", "Structural model · Camiri Hospital"], desc: ["Fundaciones, columnas, vigas, losas y escaleras.", "Foundations, columns, beams, slabs and stairs."], legend: ["columna", "viga", "losa", "escalera"] },
-  { file: "estructura-unidad-radioterapia.glb", orbit: "35deg 55deg 85%", title: ["Modelo estructural · Unidad de Radioterapia", "Structural model · Radiotherapy Unit"], desc: ["Estructura de hormigón armado, Chuquisaca.", "Reinforced concrete structure, Chuquisaca."], legend: ["columna", "viga", "losa", "muro"] },
-  { file: "instalaciones-sanitarias-ayacucho.glb", orbit: "40deg 65deg 80%", title: ["Instalaciones sanitarias · Sede Central, Ayacucho", "Plumbing · Main Campus, Ayacucho"], desc: ["Sanitario, ventilación, pluvial, agua fría y contra incendios.", "Sanitary, venting, storm, cold water and fire protection."], legend: ["sanitario", "ventilacion", "pluvial", "agua_fria", "incendio"] },
-  { file: "edificio-filtracion-puchukollo.glb", orbit: "35deg 55deg 110%", title: ["Edificio de filtración · PTAR Puchukollo", "Filtration building · Puchukollo WWTP"], desc: ["Celdas de filtración y galería central de hormigón, El Alto.", "Concrete filter cells and central gallery, El Alto."], legend: ["muro", "losa"] },
+  { file: "modelo-sanitario.glb", orbit: "35deg 50deg 45%", title: ["Modelo Sanitario", "Sanitary Model"], desc: ["Drenaje sanitario, ventilación y aparatos sanitarios.", "Sanitary drainage, venting and plumbing fixtures."], legend: ["sanitario", "ventilacion"] },
+  { file: "modelo-estructural-1.glb", orbit: "35deg 55deg 75%", title: ["Modelo Estructural", "Structural Model"], desc: ["Fundaciones, columnas, vigas, losas y escaleras.", "Foundations, columns, beams, slabs and stairs."], legend: ["columna", "viga", "losa", "escalera"] },
+  { file: "modelo-estructural-2.glb", orbit: "35deg 55deg 85%", title: ["Modelo Estructural de Hormigón Armado", "Reinforced Concrete Structural Model"], desc: ["Columnas, vigas, losas y muros.", "Columns, beams, slabs and walls."], legend: ["columna", "viga", "losa", "muro"] },
+  { file: "instalaciones-sanitarias.glb", orbit: "40deg 65deg 80%", title: ["Instalaciones Sanitarias", "Plumbing Systems"], desc: ["Sanitario, ventilación, pluvial, agua fría y contra incendios.", "Sanitary, venting, storm, cold water and fire protection."], legend: ["sanitario", "ventilacion", "pluvial", "agua_fria", "incendio"] },
+  { file: "edificio-filtracion.glb", orbit: "35deg 55deg 110%", title: ["Edificio de Filtración", "Filtration Building"], desc: ["Celdas de filtración y galería central de hormigón.", "Concrete filter cells and central gallery."], legend: ["muro", "losa"] },
 ];
 
 window.EXPERIENCE = [
