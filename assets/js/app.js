@@ -49,9 +49,9 @@
   };
   const SPECIALTIES = [["Modelado BIM", "BIM Modeling"], ["Coordinación", "Coordination"], ["Gestión de modelos BIM", "BIM Model Management"], ["Automatización", "Automation"], ["Nube de puntos", "Point clouds"], ["Planificación 4D", "4D Planning"], ["ISO 19650", "ISO 19650"]];
 
-  let lang = "es";
-  try { lang = localStorage.getItem("lang") || (navigator.language || "es").slice(0, 2); } catch { lang = (navigator.language || "es").slice(0, 2); }
-  if (lang !== "en") lang = "es";
+  let lang = "en";
+  try { lang = localStorage.getItem("lang") || "en"; } catch { lang = "en"; }
+  if (lang !== "es") lang = "en";
   const L = () => (lang === "es" ? 0 : 1);
   const tr = k => (T[k] ? T[k][L()] : k);
   const pick = v => (Array.isArray(v) ? v[L()] : v);
