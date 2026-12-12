@@ -110,7 +110,10 @@
     sanitario: ["#b35c29", "Sanitario", "Sanitary"], ventilacion: ["#339e5c", "Ventilación", "Venting"], pluvial: ["#38b3c7", "Pluvial", "Storm"],
     agua_fria: ["#2e78d9", "Agua fría", "Cold water"], agua_caliente: ["#d94d40", "Agua caliente", "Hot water"], incendio: ["#d91f1f", "Contra incendios", "Fire protection"],
     columna: ["#c7a880", "Columnas", "Columns"], viga: ["#9eb8c7", "Vigas", "Beams"], losa: ["#dbdbd4", "Losas", "Slabs"],
-    muro: ["#bdc7c2", "Muros", "Walls"], escalera: ["#e0c9a1", "Escaleras", "Stairs"]
+    muro: ["#bdc7c2", "Muros", "Walls"], escalera: ["#e0c9a1", "Escaleras", "Stairs"],
+    condensado: ["#a78bfa", "Condensado", "Condensate"], oxigeno: ["#2fa36b", "Oxígeno", "Oxygen"], vacio: ["#e0b419", "Vacío", "Vacuum"],
+    canalizacion: ["#d98c2b", "Canalizaciones", "Conduits"], iluminacion: ["#f2d45c", "Iluminación", "Lighting"],
+    dispositivos: ["#5c6bc0", "Tomas e interruptores", "Outlets and switches"], tierra: ["#3f9a3f", "Puesta a tierra", "Grounding"]
   };
   const legend = keys => (keys && keys.length ? `<div class="legend">${keys.filter(k => LEGEND[k]).map(k => `<span><i style="background:${LEGEND[k][0]}"></i>${LEGEND[k][1 + L()]}</span>`).join("")}</div>` : "");
   let mvLoaded = false;
