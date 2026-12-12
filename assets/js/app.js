@@ -7,7 +7,7 @@
 
   // ---------- Textos fijos ----------
   const T = {
-    "nav.profile": ["Perfil", "Profile"], "nav.projects": ["Proyectos", "Projects"], "nav.models": ["Modelos 3D", "3D Models"],
+    "nav.profile": ["Perfil", "Profile"], "nav.projects": ["Proyectos", "Projects"], "nav.models": ["Modelos BIM", "BIM Models"],
     "nav.automation": ["Automatización", "Automation"], "nav.experience": ["Experiencia", "Experience"], "nav.contact": ["Contacto", "Contact"],
     "hero.eyebrow": ["Portafolio BIM", "BIM Portfolio"], "hero.role": ["Ingeniero Civil · Especialista BIM", "Civil Engineer · BIM Specialist"],
     "hero.lead": ["Coordinación, modelación y automatización de proyectos con experiencia en Bolivia, Perú, Italia y Aruba.",
@@ -23,7 +23,7 @@
     "f.todos": ["Todos", "All"], "f.salud": ["Hospitalarios", "Healthcare"], "f.agua": ["Plantas de tratamiento", "Treatment plants"],
     "f.educacion": ["Educativos", "Educational"], "f.otros": ["Propuestas técnicas", "Technical proposals"],
     "card.more": ["Ver proyecto →", "View project →"], "card.images": ["imágenes", "images"],
-    "models.eyebrow": ["Interactivo", "Interactive"], "models.title": ["Modelos 3D", "3D Models"],
+    "models.title": ["Modelos BIM", "BIM Models"],
     "models.soonTitle": ["Modelado y coordinación de proyectos", "Project modeling and coordination"],
     "models.download": ["Descargar GLB", "Download GLB"], "models.hint": ["Arrastra para girar · rueda para acercar", "Drag to rotate · scroll to zoom"],
     "auto.eyebrow": ["Dynamo · Revit API · IA", "Dynamo · Revit API · AI"], "auto.title": ["Automatización", "Automation"],
