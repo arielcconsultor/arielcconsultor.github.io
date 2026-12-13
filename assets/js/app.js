@@ -36,7 +36,7 @@
     "edu.civil": ["Ingeniería Civil", "Civil Engineering"], "edu.english": ["Diploma de Suficiencia en Inglés", "English Proficiency Diploma"],
     "edu.englishAt": ["Centro Boliviano Americano · oct. 2022", "Centro Boliviano Americano · Oct 2022"],
     "cert.iso": ["BIM Modeler ISO 19650 Compliance · Niveles 1, 2 y 3", "BIM Modeler ISO 19650 Compliance · Levels 1, 2 and 3"],
-    "cert.modeler": ["Modelador BIM", "BIM Modeler"], "edu.langs": ["Español nativo · Inglés B2", "Spanish native · English B2"],
+    "cert.modeler": ["Modelador BIM", "BIM Modeler"], "edu.langs": ["Español nativo · Inglés", "Spanish native · English"],
     "contact.eyebrow": ["Contacto", "Contact"], "contact.title": ["Conversemos sobre tu proyecto", "Let's talk about your project"],
     "contact.email": ["Correo", "Email"], "contact.cvTitle": ["Currículum", "Résumé"],
     "contact.cvText": ["Descargar", "Download"],
