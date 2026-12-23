@@ -26,6 +26,7 @@
     "models.title": ["Modelos BIM", "BIM Models"],
     "models.soonTitle": ["Modelado y coordinación de proyectos", "Project modeling and coordination"],
     "models.download": ["Descargar GLB", "Download GLB"], "models.hint": ["Arrastra para girar · rueda para acercar", "Drag to rotate · scroll to zoom"],
+    "models.open": ["Ver en 3D", "View in 3D"], "models.loading": ["Cargando modelo…", "Loading model…"],
     "auto.eyebrow": ["Dynamo · Revit API · IA", "Dynamo · Revit API · AI"], "auto.title": ["Automatización", "Automation"],
     "auto.text": ["Scripts y herramientas propias para quitar el trabajo repetitivo del modelado y la documentación.", "Scripts and in-house tools that remove repetitive work from modeling and documentation."],
     "auto.see": ["Ver en el proyecto →", "See it in the project →"],
@@ -98,13 +99,54 @@
       box.innerHTML = `<div class="model-empty reveal"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div><h3>${tr("models.soonTitle")}</h3></div></div>`;
     } else {
-      loadModelViewer();
-      box.innerHTML = MODELS.map(m => `<article class="model reveal">
-        <model-viewer src="assets/models/${esc(m.file)}" ${m.poster ? `poster="assets/models/${esc(m.poster)}"` : ""} alt="${esc(pick(m.title))}" camera-controls auto-rotate auto-rotate-delay="2500" rotation-per-second="10deg" camera-orbit="${esc(m.orbit || "35deg 55deg 100%")}" min-camera-orbit="auto auto 1m" shadow-intensity="0.6" exposure="0.95" tone-mapping="neutral" loading="lazy" touch-action="pan-y"></model-viewer>
+      box.innerHTML = MODELS.map((m, i) => `<article class="model reveal">
+        <div class="mv-slot" data-i="${i}"><img src="assets/models/${esc(m.poster || m.file.replace(/\.glb$/, ".webp"))}" alt="${esc(pick(m.title))}" loading="lazy">
+        <button class="mv-play" type="button"><span>${tr("models.open")}</span><span>${tr("models.loading")}</span></button></div>
         <div class="model-body"><div><h3>${esc(pick(m.title))}</h3><p>${esc(pick(m.desc) || tr("models.hint"))}</p>${legend(m.legend)}</div></div></article>`).join("");
     }
     observe($$("#models .reveal"));
+    $$("#models .mv-slot").forEach(s => {
+      s.addEventListener("click", () => { busy = activate(s); }, { once: true });
+      if (live.has(s.dataset.i)) activate(s); else if (dwell) dwell.observe(s);
+    });
   }
+  // Modelos 3D: primero se ve la captura (liviana). El modelo se carga al hacer clic,
+  // o solo, uno por uno, si la tarjeta queda a la vista unos segundos.
+  const live = new Set();
+  let busy = Promise.resolve();
+  function activate(slot) {
+    if (slot.querySelector("model-viewer")) return busy;
+    loadModelViewer();
+    const m = MODELS[+slot.dataset.i];
+    live.add(slot.dataset.i);
+    slot.classList.add("loading");
+    const mv = document.createElement("model-viewer");
+    Object.entries({ src: "assets/models/" + m.file, alt: pick(m.title), "camera-controls": "", "auto-rotate": "", "auto-rotate-delay": "2500",
+      "rotation-per-second": "10deg", "camera-orbit": m.orbit || "35deg 55deg 100%", "min-camera-orbit": "auto auto 1m", "shadow-intensity": "0.6",
+      exposure: "0.95", "tone-mapping": "neutral", "interaction-prompt": "none", "touch-action": "pan-y" }).forEach(([k, v]) => mv.setAttribute(k, v));
+    slot.appendChild(mv);
+    return new Promise(done => {
+      let ok = false;
+      const end = () => { if (ok) return; ok = true; clearInterval(poll); slot.classList.remove("loading"); slot.classList.add("live"); done(); };
+      const poll = setInterval(() => { if (mv.loaded) end(); }, 300);  // por si "load" llega antes de escuchar
+      mv.addEventListener("load", end, { once: true });
+      mv.addEventListener("error", () => { clearInterval(poll); slot.classList.remove("loading"); done(); }, { once: true });
+    });
+  }
+  const slow = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ""));
+  const timers = new Map(), queue = [];
+  let running = false;
+  async function runQueue() {
+    if (running) return; running = true;
+    while (queue.length) { const s = queue.shift(); await busy; if (s.isConnected) { busy = activate(s); await busy; } }
+    running = false;
+  }
+  const dwell = "IntersectionObserver" in window && !slow ? new IntersectionObserver(entries => entries.forEach(en => {
+    const s = en.target;
+    if (en.isIntersecting) {
+      timers.set(s, setTimeout(() => { dwell.unobserve(s); queue.push(s); runQueue(); }, 4000));
+    } else clearTimeout(timers.get(s));
+  }), { threshold: 0.6 }) : null;
   // Mismos colores que fixglb.py (conversión IFC → GLB).
   const LEGEND = {
     sanitario: ["#b35c29", "Sanitario", "Sanitary"], ventilacion: ["#339e5c", "Ventilación", "Venting"], pluvial: ["#38b3c7", "Pluvial", "Storm"],
